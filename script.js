@@ -1,35 +1,35 @@
-// Function to handle the "Go" button click
+// Shared navigation script — used on every page via footer.php
+// Handles the "Schema Type" dropdown + "Go" button.
+//
+// window.SCHEMA_TOOL_BASE is set by header.php:
+//   "" on index.php (tool root)
+//   "../" on any page inside schema-types/
+
 function handleGoButtonClick() {
     const schemaTypeSelect = document.getElementById('schemaTypeSelect');
     const selectedSchemaType = schemaTypeSelect.value;
-  
-    // Check if a schema type is selected
+
     if (selectedSchemaType === 'Select Schema Type') {
-      alert('Please select a schema type');
-      return;
+        alert('Please select a schema type');
+        return;
     }
-  
-    // Get the current URL path
-    const currentPath = window.location.pathname;
-  
-    // Check if the current file is already inside the 'Schema Types' folder
-    const isInsideSchemaTypesFolder = currentPath.toLowerCase().includes('/schema%20types/');
-  
-    // Construct the relative path to the schema type page
+
+    const base = typeof window.SCHEMA_TOOL_BASE !== 'undefined' ? window.SCHEMA_TOOL_BASE : '';
+    const isInsideSchemaTypesFolder = base !== '';
+
     let schemaTypePagePath;
     if (isInsideSchemaTypesFolder) {
-      // If already inside 'Schema Types' folder, only update the file name
-      schemaTypePagePath = currentPath.substring(0, currentPath.lastIndexOf('/') + 1) + selectedSchemaType + '.html';
+        // Already inside schema-types/, base is "../" so just swap the filename
+        schemaTypePagePath = base + selectedSchemaType + '.php';
     } else {
-      // If in the root folder, construct the full path to the 'Schema Types' folder
-      const rootFolder = currentPath.substring(0, currentPath.lastIndexOf('/'));
-      schemaTypePagePath = `${rootFolder}/Schema%20Types/${selectedSchemaType}.html`;
+        // On the root index.php, go into schema-types/
+        schemaTypePagePath = 'schema-types/' + selectedSchemaType + '.php';
     }
-  
-    // Redirect to the corresponding schema type page
+
     window.location.href = schemaTypePagePath;
-  }
-  
-  // Add event listener to the "Go" button
-  document.getElementById('goButton').addEventListener('click', handleGoButtonClick);
-  
+}
+
+const goButton = document.getElementById('goButton');
+if (goButton) {
+    goButton.addEventListener('click', handleGoButtonClick);
+}

@@ -1,17 +1,87 @@
+/* ==========================================================================
+   ArvinWP Schema Markup Generator — Brand Theme
+   Colors & font matched to https://arvinwp.dev/
+   ========================================================================== */
+
+:root {
+    --awp-color-1: #f2570a; /* primary accent (buttons, links, highlights) */
+    --awp-color-2: #ff6b2b; /* secondary accent / hover */
+    --awp-color-3: #252525; /* dark text / headings */
+    --awp-color-4: #373737; /* secondary dark */
+    --awp-color-5: #f8f4ed; /* page background */
+    --awp-color-6: #ffffff; /* surfaces / cards */
+    --awp-color-7: #ffffff; /* surfaces / cards (alt) */
+    --awp-color-8: #f0dcb9; /* soft accent background */
+}
+
 /* Reset some default styles */
 html, body, h1, h2, p, select {
     margin: 0;
     padding: 0;
 }
 
-body, main, input, textarea{
-    font-family: Arial, sans-serif;
+body, main, input, textarea, select, button {
+    font-family: 'Poppins', Arial, sans-serif;
 }
 
-header {
-    background-color: #f2f2f2;
+body {
+    background-color: var(--awp-color-5);
+    color: var(--awp-color-3);
+}
+
+/* ---------- Site header (ArvinWP branding bar) ---------- */
+.site-header {
+    background-color: var(--awp-color-3);
+    color: var(--awp-color-6);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.site-branding {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--awp-color-6);
+}
+
+.site-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.site-brand-name {
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.2px;
+    color: var(--awp-color-6);
+}
+
+.site-home-link {
+    color: var(--awp-color-8);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-home-link:hover {
+    color: var(--awp-color-2);
+}
+
+/* ---------- Tool header ---------- */
+.tool-header {
+    background-color: var(--awp-color-6);
     padding: 20px;
     text-align: center;
+    border-bottom: 1px solid var(--awp-color-8);
+}
+
+.tool-header h1 {
+    color: var(--awp-color-3);
+    font-weight: 600;
 }
 
 .header-section {
@@ -24,6 +94,17 @@ header {
 
 h1 {
     margin-bottom: 10px;
+}
+
+.tool-header a {
+    color: var(--awp-color-1);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.tool-header a:hover {
+    color: var(--awp-color-2);
+    text-decoration: underline;
 }
 
 main {
@@ -41,7 +122,9 @@ main {
 
 .right-column, .index-right-column, .index-left-column {
     flex: 1;
-    border: 1px solid #ccc;
+    background-color: var(--awp-color-6);
+    border: 1px solid var(--awp-color-8);
+    border-radius: 8px;
     padding: 20px;
 }
 .index-right-column, .index-left-column{
@@ -51,13 +134,23 @@ main {
     opacity: .3;
 }
 .index-right-column a, .index-left-column a{
-    color: #45a049;
+    color: var(--awp-color-1);
+    text-decoration: none;
+}
+.index-right-column a:hover, .index-left-column a:hover{
+    color: var(--awp-color-2);
+    text-decoration: underline;
+}
+
+.index-right-column h2, .index-left-column h2 {
+    color: var(--awp-color-3);
 }
 
 pre {
     white-space: pre-wrap;
     word-break: break-all;
-    background-color: #f2f2f2;
+    background-color: var(--awp-color-5);
+    border: 1px solid var(--awp-color-8);
     padding: 10px;
     border-radius: 4px;
     overflow-x: auto;
@@ -65,17 +158,19 @@ pre {
 }
 
 button {
-    background-color: #4CAF50;
-    color: white;
+    background-color: var(--awp-color-1);
+    color: var(--awp-color-6);
     padding: 10px 20px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     margin-top: 10px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: var(--awp-color-2);
 }
 
 button:disabled {
@@ -91,22 +186,45 @@ button:disabled {
 .left-column label {
     width: 120px;
     margin-right: 10px;
+    color: var(--awp-color-4);
 }
 
 .left-column input,
 .left-column textarea {
     flex: 1;
+    font-family: 'Poppins', Arial, sans-serif;
+    border: 1px solid var(--awp-color-8);
+    border-radius: 4px;
+    padding: 6px 8px;
+    background-color: var(--awp-color-6);
+    color: var(--awp-color-3);
 }
+
+.left-column input:focus,
+.left-column textarea:focus {
+    outline: none;
+    border-color: var(--awp-color-1);
+}
+
 .faq-add-btn{
     padding: 10px 100px;
     margin: 10px 10px 10px 130px;
 }
 .faq-remove-btn{
     margin: 10px 10px 10px 10px;
+    background-color: var(--awp-color-4);
+}
+.faq-remove-btn:hover{
+    background-color: var(--awp-color-3);
 }
 header select{
     min-height: 30px;
     margin: 0px 10px;
+    border: 1px solid var(--awp-color-8);
+    border-radius: 4px;
+    padding: 4px 8px;
+    background-color: var(--awp-color-6);
+    color: var(--awp-color-3);
 }
 header #goButton{
     margin-top: 0px !important;
@@ -119,6 +237,7 @@ header #goButton{
 }
 .left-column h2{
     margin-bottom: 20px;
+    color: var(--awp-color-3);
 }
 .left-column h5{
     text-align: center;
@@ -126,13 +245,34 @@ header #goButton{
     margin: 30px 0px 0px;
 }
 .script-tags{
-    color: white;
+    color: var(--awp-color-6);
     font-size: 0px;
     margin: 0px;
     padding: 0px;
 }
 #schemaSnippet{
     margin: 0px;
+}
+
+/* ---------- Site footer (matches arvinwp.dev) ---------- */
+.site-footer {
+    background-color: var(--awp-color-3);
+    color: var(--awp-color-8);
+    text-align: center;
+    padding: 18px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.site-footer a {
+    color: var(--awp-color-6);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.site-footer a:hover {
+    color: var(--awp-color-2);
+    text-decoration: underline;
 }
 
 /* ItemList Schema Page Styles */
@@ -157,4 +297,19 @@ header #goButton{
 .large-list-inputs h3{
     margin: 50px 0px 0px;
 }
-  
+
+@media (max-width: 700px) {
+    .body-section {
+        flex-direction: column;
+    }
+    .left-column {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+    .large-list-inputs label,
+    .large-list-inputs input,
+    .large-list-inputs textarea {
+        width: 100%;
+        min-width: 0;
+    }
+}
